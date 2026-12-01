@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Ксюши</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<main class="stage" id="stage">
+  <div class="hint">Тебе письмо<small>нажми на конверт</small></div>
+
+  <div class="part back"></div>
+
+  <article class="letter" aria-live="polite">
+    <h1 class="hi">Ксюша,</h1>
+    <p>ты самая красивая, милая и добрая. С тобой так легко и спокойно рядом.</p>
+    <p class="ps">P.S. У тебя очень красивые глазки)</p>
+    <svg class="tiny" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 5 6.2 5c2 0 3.4 1.1 5.8 3.4C14.4 6.100 15.800 5 17.800 5c3.300 0 5.300 3.400 3.800 6.800C19.500 16.400 12 21 12 21z"/></svg>
+  </article>
+
+  <div class="part front"></div>
+  <div class="part flap"></div>
+  <div class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 5 6.2 5c2 0 3.4 1.1 5.8 3.4C14.4 6.100 15.800 5 17.800 5c3.300 0 5.300 3.400 3.800 6.800C19.500 16.400 12 21 12 21z"/></svg></div>
+
+  <button class="env" id="env" type="button" aria-label="Открыть конверт"></button>
+</main>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var env = document.getElementById('env');
+  var opened = false;
+
+  function openEnvelope() {
+    if (opened) return;
+    opened = true;
+    env.setAttribute('aria-label', 'Конверт открыт');
+    stage.classList.add('open');
+    setTimeout(function () { stage.classList.add('rise'); }, 650);
+    setTimeout(function () { stage.classList.add('out'); }, 1550);
+  }
+  env.addEventListener('click', openEnvelope);
+
+  // Лёгкие сердечки на фоне
+  var box = document.getElementById('hearts');
+  var path = 'M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 5 6.2 5c2 0 3.4 1.1 5.8 3.4C14.4 6.1 15.8 5 17.8 5c3.3 0 5.3 3.4 3.8 6.8C19.5 16.4 12 21 12 21z';
+  for (var i = 0; i < 12; i++) {
+    var size = 12 + Math.round(Math.random() * 18);
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('width', size);
+    s.setAttribute('height', size);
+    s.style.left = Math.round(Math.random() * 96) + '%';
+    s.style.animationDuration = (14 + Math.random() * 12) + 's';
+    s.style.animationDelay = (-Math.random() * 20) + 's';
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', path);
+    s.appendChild(p);
+    box.appendChild(s);
+  }
+})();
+</script>
+
+</body>
+</html>
